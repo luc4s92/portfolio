@@ -1,0 +1,1079 @@
+body:has(.arcade-page) {
+  background: #030613;
+  cursor: url("/pixel/cursors/arrow-light-sm.png") 2 4, auto;
+}
+
+body:has(.arcade-page) a,
+body:has(.arcade-page) button,
+body:has(.arcade-page) [role="button"],
+body:has(.arcade-page) summary {
+  cursor: url("/pixel/cursors/hand-light-sm.png") 10 2, pointer;
+}
+
+body:has(.arcade-page)::before {
+  opacity: 0;
+}
+
+body:has(.arcade-page) #header-nav {
+  display: none;
+}
+
+body:has(.arcade-page) > footer {
+  display: none;
+}
+
+.arcade-page {
+  background: #030613;
+  scroll-padding-top: 7rem;
+}
+
+.arcade-hero-scroll {
+  min-height: 100svh;
+}
+
+.arcade-nav {
+  position: fixed;
+  top: 0.9rem;
+  left: 50%;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(1120px, calc(100% - 1.5rem));
+  min-height: 4rem;
+  border: 2px solid rgba(57, 217, 255, 0.56);
+  border-radius: 8px;
+  padding: 0.55rem;
+  background:
+    linear-gradient(180deg, rgba(8, 18, 47, 0.94), rgba(4, 7, 24, 0.9)),
+    rgba(3, 6, 19, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 12px 34px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(57, 217, 255, 0.16);
+  transform: translateX(-50%);
+  backdrop-filter: blur(10px);
+}
+
+.arcade-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px 5px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 24% 76%, rgba(255, 255, 255, 0.05));
+  mix-blend-mode: screen;
+  opacity: 0.62;
+}
+
+.arcade-nav__brand,
+.arcade-nav__link,
+.arcade-nav__exit {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  color: #eaffff;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.arcade-nav__brand {
+  gap: 0.6rem;
+  padding-inline: 0.7rem;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(0.68rem, 1.2vw, 0.82rem);
+  text-shadow:
+    0 2px 0 #050718,
+    0 0 14px rgba(57, 217, 255, 0.6);
+}
+
+.arcade-nav__brand span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  min-height: 1.75rem;
+  border: 1px solid rgba(255, 206, 74, 0.58);
+  background: rgba(255, 206, 74, 0.12);
+  color: #ffe28a;
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: 0.8rem;
+  text-shadow: none;
+}
+
+.arcade-nav__toggle {
+  position: relative;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  min-height: 2.5rem;
+  border: 1px solid rgba(57, 217, 255, 0.42);
+  background: rgba(57, 217, 255, 0.08);
+  color: #eaffff;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.arcade-nav__toggle span {
+  position: absolute;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 0 10px rgba(57, 217, 255, 0.75);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.arcade-nav__toggle span:nth-child(1) {
+  transform: translateY(-0.42rem);
+}
+
+.arcade-nav__toggle span:nth-child(3) {
+  transform: translateY(0.42rem);
+}
+
+.arcade-nav.is-open .arcade-nav__toggle span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.arcade-nav.is-open .arcade-nav__toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.arcade-nav.is-open .arcade-nav__toggle span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.arcade-nav__links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.arcade-nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.arcade-nav__link,
+.arcade-nav__exit {
+  border: 1px solid rgba(57, 217, 255, 0.35);
+  background: rgba(57, 217, 255, 0.07);
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: 0.82rem;
+  padding-inline: 0.65rem;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.arcade-nav__exit {
+  border-color: rgba(255, 206, 74, 0.52);
+  background: rgba(255, 206, 74, 0.1);
+  color: #ffe28a;
+}
+
+.arcade-nav__exit--mobile {
+  display: none;
+}
+
+.arcade-nav__brand:hover,
+.arcade-nav__link:hover,
+.arcade-nav__exit:hover,
+.arcade-nav__toggle:hover {
+  border-color: rgba(255, 206, 74, 0.72);
+  background: rgba(255, 206, 74, 0.14);
+  box-shadow: 0 0 18px rgba(255, 206, 74, 0.22);
+  transform: translateY(-2px);
+}
+
+.arcade-content {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 8vw, 7rem);
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem) 0;
+  background:
+    linear-gradient(180deg, rgba(3, 6, 19, 0), #030613 6rem),
+    linear-gradient(135deg, rgba(57, 217, 255, 0.1), transparent 34%),
+    linear-gradient(315deg, rgba(255, 64, 201, 0.12), transparent 40%),
+    #030613;
+}
+
+.arcade-content::before,
+.arcade-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.arcade-content::before {
+  background-image: url("/pixel/space-blue/blue-with-stars.png");
+  background-position:
+    center top,
+    center top;
+  background-repeat: repeat;
+  background-size: clamp(34rem, 72vw, 54rem) auto;
+  image-rendering: pixelated;
+  opacity: 0.18;
+  filter: saturate(0.95) brightness(0.7) contrast(1.2);
+}
+
+.arcade-content::after {
+  background:
+    linear-gradient(180deg, #030613 0, rgba(3, 6, 19, 0) 10rem),
+    linear-gradient(0deg, rgba(3, 6, 19, 0.72), rgba(3, 6, 19, 0.28)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(57, 217, 255, 0.05) 0 1px,
+      transparent 1px 32px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 32px
+    ),
+    linear-gradient(90deg, rgba(255, 206, 74, 0.08) 0 8px, transparent 8px 100%),
+    linear-gradient(90deg, transparent 0 78%, rgba(255, 64, 201, 0.08) 78% 79%, transparent 79%);
+  background-size:
+    auto,
+    auto,
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    220px 220px;
+  opacity: 0.76;
+  mix-blend-mode: screen;
+}
+
+.arcade-section {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  scroll-margin-top: 7rem;
+}
+
+.arcade-section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.arcade-section-title span,
+.arcade-kicker {
+  color: #39d9ff;
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(57, 217, 255, 0.55);
+}
+
+.arcade-section-title h2 {
+  max-width: 100%;
+  color: #eaffff;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(1.6rem, 4vw, 3.4rem);
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  text-shadow:
+    0 3px 0 #050718,
+    0 0 18px rgba(44, 206, 255, 0.5);
+}
+
+.arcade-section-title p {
+  max-width: 720px;
+  color: rgba(226, 241, 255, 0.78);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.arcade-panel {
+  position: relative;
+  border: 2px solid rgba(57, 217, 255, 0.46);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(8, 18, 47, 0.88), rgba(7, 8, 30, 0.94)),
+    rgba(3, 6, 19, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 18px 48px rgba(0, 0, 0, 0.34),
+    0 0 32px rgba(57, 217, 255, 0.12);
+}
+
+.arcade-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04),
+      transparent 18% 82%,
+      rgba(255, 255, 255, 0.04)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 4px
+    );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.arcade-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  border: 1px solid rgba(255, 206, 74, 0.48);
+  background: rgba(255, 206, 74, 0.1);
+  color: #ffe28a;
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1;
+  padding: 0.45rem 0.6rem;
+  text-transform: uppercase;
+}
+
+.arcade-tag,
+.arcade-card-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 64, 201, 0.34);
+  background: rgba(255, 64, 201, 0.1);
+  color: #ffd7fb;
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1;
+  padding: 0.45rem 0.6rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.arcade-card-link {
+  border-color: rgba(57, 217, 255, 0.44);
+  background: rgba(57, 217, 255, 0.08);
+  color: #eaffff;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.arcade-card-link:hover {
+  border-color: rgba(255, 206, 74, 0.72);
+  background: rgba(255, 206, 74, 0.14);
+  box-shadow: 0 0 18px rgba(255, 206, 74, 0.22);
+  transform: translateY(-2px);
+}
+
+.arcade-meter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.arcade-meter__cell {
+  height: 0.75rem;
+  border: 1px solid rgba(57, 217, 255, 0.38);
+  background: rgba(57, 217, 255, 0.08);
+}
+
+.arcade-meter__cell.is-active {
+  background: #39d9ff;
+  box-shadow: 0 0 14px rgba(57, 217, 255, 0.8);
+}
+
+.arcade-preview {
+  position: relative;
+  display: grid;
+  min-height: 11rem;
+  place-items: center;
+  border-bottom: 2px solid rgba(57, 217, 255, 0.42);
+  background:
+    linear-gradient(90deg, rgba(57, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(57, 217, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at center, rgba(57, 217, 255, 0.2), transparent 45%),
+    rgba(1, 5, 20, 0.9);
+  background-size:
+    24px 24px,
+    24px 24px,
+    auto,
+    auto;
+}
+
+.arcade-preview span {
+  color: #eaffff;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  text-shadow:
+    0 3px 0 #050718,
+    0 0 22px rgba(57, 217, 255, 0.7);
+}
+
+.arcade-construction {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.arcade-construction > * {
+  position: relative;
+  z-index: 1;
+}
+
+.arcade-construction__stage {
+  position: relative;
+  display: grid;
+  min-height: clamp(10.75rem, 22vw, 14rem);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(57, 217, 255, 0.28);
+  background:
+    radial-gradient(circle at 50% 58%, rgba(255, 206, 74, 0.16), transparent 38%),
+    linear-gradient(90deg, rgba(57, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(57, 217, 255, 0.08) 1px, transparent 1px),
+    rgba(1, 5, 20, 0.72);
+  background-size:
+    auto,
+    24px 24px,
+    24px 24px,
+    auto;
+}
+
+.arcade-construction__stage::before,
+.arcade-construction__stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.arcade-construction__stage::before {
+  inset: auto 8% 2.35rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 206, 74, 0.65), transparent);
+  box-shadow:
+    0 0 18px rgba(255, 206, 74, 0.45),
+    0 -18px 42px rgba(255, 64, 201, 0.18);
+}
+
+.arcade-construction__stage::after {
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.045) 0 1px,
+      transparent 1px 5px
+    ),
+    radial-gradient(circle at center, transparent 46%, rgba(2, 3, 13, 0.42));
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+.arcade-construction__sprite {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 90px;
+  height: 90px;
+  filter:
+    drop-shadow(0 10px 0 rgba(0, 0, 0, 0.24))
+    drop-shadow(0 0 18px rgba(255, 206, 74, 0.18));
+  image-rendering: pixelated;
+  object-fit: contain;
+  transform: translateY(-0.35rem) scale(1.45);
+  transform-origin: center bottom;
+}
+
+.arcade-construction__sprite--static {
+  display: none;
+}
+
+.arcade-construction__floor {
+  position: absolute;
+  bottom: 1.65rem;
+  left: 50%;
+  width: min(76%, 25rem);
+  height: 0.75rem;
+  background:
+    linear-gradient(90deg, transparent 0 5%, #39d9ff 5% 8%, transparent 8% 15%, #ffce4a 15% 18%, transparent 18% 100%),
+    linear-gradient(180deg, rgba(57, 217, 255, 0.42), rgba(57, 217, 255, 0.08));
+  box-shadow:
+    0 0 18px rgba(57, 217, 255, 0.32),
+    0 12px 36px rgba(0, 0, 0, 0.36);
+  image-rendering: pixelated;
+  transform: translateX(-50%);
+}
+
+.arcade-construction__copy {
+  align-self: center;
+}
+
+.arcade-construction__copy h3 {
+  margin: 0.8rem 0 0;
+  color: #eaffff;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(1.15rem, 3vw, 2.35rem);
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  text-shadow:
+    0 3px 0 #050718,
+    0 0 18px rgba(44, 206, 255, 0.55);
+}
+
+.arcade-construction__copy p {
+  max-width: 680px;
+  margin: 1rem 0 0;
+  color: rgba(226, 241, 255, 0.78);
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+}
+
+.arcade-construction__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.arcade-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  margin-bottom: clamp(2rem, 6vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.arcade-footer__copy,
+.arcade-footer__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.arcade-footer__copy {
+  max-width: 560px;
+}
+
+.arcade-footer__copy strong {
+  display: block;
+  margin-top: 0.7rem;
+  color: #eaffff;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-shadow:
+    0 3px 0 #050718,
+    0 0 16px rgba(57, 217, 255, 0.55);
+}
+
+.arcade-footer__copy p {
+  margin: 0.85rem 0 0;
+  color: rgba(226, 241, 255, 0.74);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.arcade-footer__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.arcade-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.arcade-footer__link,
+.arcade-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  border: 1px solid rgba(57, 217, 255, 0.42);
+  background: rgba(57, 217, 255, 0.08);
+  color: #eaffff;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.arcade-footer__link {
+  padding: 0.55rem 0.75rem;
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.arcade-footer__social a {
+  width: 2.4rem;
+}
+
+.arcade-footer__link:hover,
+.arcade-footer__social a:hover {
+  border-color: rgba(255, 206, 74, 0.72);
+  background: rgba(255, 206, 74, 0.14);
+  box-shadow: 0 0 18px rgba(255, 206, 74, 0.22);
+  transform: translateY(-2px);
+}
+
+.pixel-space-hero {
+  --mx: 0;
+  --my: 0;
+  --scroll: 0;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 52% 42%,
+      rgba(10, 82, 151, 0.25),
+      transparent 34rem
+    ),
+    #030613;
+}
+
+.space-layer,
+.space-shadow,
+.scanline-overlay {
+  position: absolute;
+  pointer-events: none;
+}
+
+.space-layer {
+  inset: -10%;
+  will-change: transform;
+}
+
+.space-layer img,
+.space-prop {
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.space-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.space-back {
+  z-index: 1;
+  transform: translate3d(
+      calc(var(--mx) * -8px + var(--scroll) * -12px),
+      calc(var(--my) * -5px + var(--scroll) * -8px),
+      0
+    )
+    scale(1.08);
+  filter: saturate(1.12) contrast(1.06) brightness(0.92);
+}
+
+.space-stars {
+  mix-blend-mode: screen;
+}
+
+.stars-back {
+  z-index: 2;
+  opacity: 0.72;
+  transform: translate3d(
+      calc(var(--mx) * -18px + var(--scroll) * -26px),
+      calc(var(--my) * -10px + var(--scroll) * -10px),
+      0
+    )
+    scale(1.12);
+}
+
+.stars-front {
+  z-index: 7;
+  inset: -14%;
+  opacity: 0.9;
+  transform: translate3d(
+      calc(var(--mx) * -64px + var(--scroll) * -96px),
+      calc(var(--my) * -34px + var(--scroll) * -24px),
+      0
+    )
+    scale(1.32);
+  filter: drop-shadow(0 0 10px rgba(40, 211, 255, 0.55));
+}
+
+.space-prop {
+  position: absolute;
+  z-index: var(--z);
+  left: var(--left);
+  top: var(--top);
+  width: var(--size);
+  pointer-events: none;
+  transform: translate3d(
+      calc(var(--mx) * var(--mouse-x) + var(--scroll) * var(--scroll-x)),
+      calc(var(--my) * var(--mouse-y) + var(--scroll) * var(--scroll-y)),
+      0
+    )
+    scale(var(--scale));
+  filter: saturate(1.08) drop-shadow(0 0 var(--glow) rgba(32, 196, 255, 0.5))
+    drop-shadow(0 18px 18px rgba(0, 0, 0, 0.42));
+  will-change: transform;
+}
+
+.planet-big {
+  --z: 3;
+  --left: 20%;
+  --top: 43%;
+  --size: clamp(7rem, 12vw, 12rem);
+  --scale: 1;
+  --mouse-x: -22px;
+  --mouse-y: -12px;
+  --scroll-x: -36px;
+  --scroll-y: -10px;
+  --glow: 18px;
+}
+
+.planet-small {
+  --z: 6;
+  --left: 8%;
+  --top: 67%;
+  --size: clamp(2.8rem, 4.5vw, 4.8rem);
+  --scale: 1;
+  --mouse-x: -52px;
+  --mouse-y: -26px;
+  --scroll-x: -84px;
+  --scroll-y: -20px;
+  --glow: 22px;
+}
+
+.asteroid-one {
+  --z: 5;
+  --left: 34%;
+  --top: 32%;
+  --size: clamp(3.2rem, 5.8vw, 6rem);
+  --scale: 1;
+  --mouse-x: -40px;
+  --mouse-y: -20px;
+  --scroll-x: -76px;
+  --scroll-y: -22px;
+  --glow: 12px;
+}
+
+.asteroid-two {
+  --z: 4;
+  --left: 66%;
+  --top: 20%;
+  --size: clamp(3rem, 5vw, 5.4rem);
+  --scale: 1.15;
+  --mouse-x: -30px;
+  --mouse-y: -14px;
+  --scroll-x: -54px;
+  --scroll-y: -16px;
+  --glow: 10px;
+}
+
+.asteroid-three {
+  --z: 8;
+  --left: 78%;
+  --top: 54%;
+  --size: clamp(4.2rem, 7.2vw, 7.5rem);
+  --scale: 1.2;
+  --mouse-x: -82px;
+  --mouse-y: -38px;
+  --scroll-x: -128px;
+  --scroll-y: -26px;
+  --glow: 16px;
+}
+
+.asteroid-four {
+  --z: 8;
+  --left: 54%;
+  --top: 76%;
+  --size: clamp(2.4rem, 4vw, 4.4rem);
+  --scale: 1.1;
+  --mouse-x: -92px;
+  --mouse-y: -44px;
+  --scroll-x: -144px;
+  --scroll-y: -28px;
+  --glow: 14px;
+}
+
+.arcade-hero-content {
+  position: absolute;
+  z-index: 9;
+  left: clamp(1.25rem, 7vw, 6rem);
+  bottom: clamp(5rem, 14vh, 9rem);
+  max-width: min(650px, calc(100vw - 2.5rem));
+  color: #eaffff;
+  text-shadow:
+    0 4px 0 #050718,
+    0 0 18px rgba(44, 206, 255, 0.55),
+    0 0 38px rgba(86, 66, 202, 0.36);
+  transform: translate3d(
+    calc(var(--mx) * -26px + var(--scroll) * -38px),
+    calc(var(--my) * -12px + var(--scroll) * -16px),
+    0
+  );
+  will-change: transform;
+}
+
+.arcade-hero-content p,
+.arcade-hero-content span {
+  display: block;
+  margin: 0;
+  color: #39d9ff;
+  font-family: "Silkscreen", "Courier New", monospace;
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  text-transform: uppercase;
+}
+
+.arcade-hero-content h1 {
+  margin: 0.65rem 0 0.85rem;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(2rem, 6.5vw, 5.4rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.space-shadow {
+  z-index: 8;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at calc(50% + var(--mx) * 5%) calc(44% + var(--my) * 4%),
+      transparent 0 28%,
+      rgba(3, 6, 19, 0.12) 52%,
+      rgba(1, 2, 10, 0.7) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(1, 2, 10, 0.64),
+      transparent 18% 76%,
+      rgba(1, 2, 10, 0.48)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(1, 2, 10, 0.1),
+      transparent 28%,
+      rgba(1, 2, 10, 0.56)
+    );
+  mix-blend-mode: multiply;
+}
+
+.scanline-overlay {
+  z-index: 10;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px 5px
+    ),
+    radial-gradient(circle at center, transparent 46%, rgba(2, 3, 13, 0.38));
+  opacity: 0.36;
+  mix-blend-mode: soft-light;
+}
+
+@media (max-width: 720px) {
+  .arcade-page {
+    scroll-padding-top: 8.5rem;
+  }
+
+  .arcade-nav {
+    top: 0.65rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    width: calc(100% - 1rem);
+    min-height: 0;
+    padding: 0.5rem;
+  }
+
+  .arcade-nav__brand {
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 2.5rem;
+    overflow: hidden;
+    padding-inline: 0.45rem;
+    text-overflow: ellipsis;
+  }
+
+  .arcade-nav__toggle {
+    display: inline-flex;
+  }
+
+  .arcade-nav__links {
+    grid-column: 1 / -1;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    overflow: visible;
+    padding-top: 0.25rem;
+  }
+
+  .arcade-nav.is-open .arcade-nav__links {
+    display: flex;
+  }
+
+  .arcade-nav__link,
+  .arcade-nav__exit--mobile {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 2.25rem;
+    padding-inline: 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .arcade-nav__exit--desktop {
+    display: none;
+  }
+
+  .arcade-nav__exit--mobile {
+    display: inline-flex;
+  }
+
+  .space-layer {
+    inset: -8%;
+  }
+
+  .arcade-hero-content {
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 50%;
+    bottom: auto;
+    max-width: none;
+    text-align: center;
+    transform: translate3d(
+      calc(var(--mx) * -18px + var(--scroll) * -24px),
+      calc(-50% + var(--my) * -10px + var(--scroll) * -12px),
+      0
+    );
+  }
+
+  .planet-big {
+    --left: 48%;
+    --top: 36%;
+    --size: clamp(6rem, 22vw, 9rem);
+  }
+
+  .planet-small {
+    --left: 8%;
+    --top: 48%;
+  }
+
+  .asteroid-three {
+    --left: 72%;
+    --top: 62%;
+  }
+
+  .arcade-construction {
+    grid-template-columns: 1fr;
+    padding: 0.9rem;
+  }
+
+  .arcade-construction__stage {
+    min-height: 10.5rem;
+  }
+
+  .arcade-construction__sprite {
+    transform: translateY(-0.2rem) scale(1.15);
+  }
+
+  .arcade-construction__floor {
+    bottom: 1.35rem;
+  }
+
+  .arcade-construction__copy {
+    text-align: center;
+  }
+
+  .arcade-construction__copy p {
+    margin-inline: auto;
+  }
+
+  .arcade-construction__chips {
+    justify-content: center;
+  }
+
+  .arcade-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .arcade-footer__actions {
+    align-items: stretch;
+  }
+
+  .arcade-footer__social {
+    justify-content: flex-start;
+  }
+
+  .arcade-footer__link {
+    flex: 1 1 calc(50% - 0.65rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-layer,
+  .space-prop,
+  .arcade-hero-content {
+    transform: none;
+  }
+
+  .arcade-construction__sprite--animated {
+    display: none;
+  }
+
+  .arcade-construction__sprite--static {
+    display: block;
+  }
+}

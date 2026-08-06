@@ -1,0 +1,46 @@
+---
+import Github from "@/components/icons/Github.astro";
+import Linkedin from "@/components/icons/Linkedin.astro";
+import Mail from "@/components/icons/Mail.astro";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="arcade-footer arcade-panel">
+  <div class="arcade-footer__copy">
+    <span class="arcade-kicker">Stage Clear</span>
+    <strong>Thanks for playing</strong>
+    <p>
+      &copy; {currentYear} Lucas Gonzalez. Game development, design notes and
+      playable experiments.
+    </p>
+  </div>
+
+  <div class="arcade-footer__actions">
+    <a class="arcade-footer__link" href="/" data-mode-transition="main">
+      Main portfolio
+    </a>
+
+    <div class="arcade-footer__social" aria-label="Social links">
+      <a href="mailto:luc4s92.g@gmail.com" aria-label="Email Lucas Gonzalez">
+        <span aria-hidden="true"><Mail /></span>
+      </a>
+      <a
+        href="https://www.linkedin.com/in/lucas-gonzalez-678631124/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Lucas Gonzalez on LinkedIn, opens in a new tab"
+      >
+        <span aria-hidden="true"><Linkedin /></span>
+      </a>
+      <a
+        href="https://github.com/luc4s92"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="luc4s92 on GitHub, opens in a new tab"
+      >
+        <span aria-hidden="true"><Github /></span>
+      </a>
+    </div>
+  </div>
+</footer>

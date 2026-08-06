@@ -1,40 +1,75 @@
 ---
 // src/layouts/Layout.astro
 
-import BgSite from "@/components/BgSite.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
-import NoiseBg from "@/components/NoiseBg.astro";
+import ModeTransition from "@/components/ModeTransition.astro";
 
 interface Props {
   title: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  canonicalPath?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title } = Astro.props;
+const defaultDescription =
+  "Frontend Engineer specializing in scalable UI architecture, accessibility standards and performance-driven product experiences.";
+const defaultKeywords =
+  "Frontend Engineer, React, TypeScript, Next.js, Astro, UI Architecture, Accessibility, Performance Optimization, Design Systems";
+
+const {
+  title,
+  description = defaultDescription,
+  keywords = defaultKeywords,
+  image = "/profile.jpeg",
+  canonicalPath,
+  ogType = "website",
+  jsonLd,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, "");
+const canonicalUrl = siteUrl
+  ? new URL(canonicalPath ?? Astro.url.pathname, siteUrl).toString()
+  : undefined;
+const socialImage = image.startsWith("http")
+  ? image
+  : siteUrl
+    ? new URL(image, siteUrl).toString()
+    : image;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      property="og:description"
-      content="Frontend Engineer specializing in scalable UI architecture, accessibility standards and performance-driven product experiences."
-    />
-    <meta
-      name="keywords"
-      content="Frontend Engineer, React, TypeScript, Next.js, Astro, UI Architecture, Accessibility, Performance Optimization, Design Systems"
-    />
-    <meta
-      property="og:image"
-      content="https://media.licdn.com/dms/image/C5603AQEooMS9fwGkbQ/profile-displayphoto-shrink_800_800/0/1623685496432?e=1715817600&v=beta&t=T1DUzbHfY1obf6ZM1idAB01fGc-oOpxQnHLfaNPO-RM"
-    />
-    <meta name="viewport" content="width=device-width , initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body class="bg-primary-black">
+    <ModeTransition />
     <Header />
     <slot />
     <Footer />

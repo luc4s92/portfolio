@@ -1,0 +1,18 @@
+---
+import type { ArcadeStat } from "@/data/arcade";
+
+interface Props {
+  stat: ArcadeStat;
+}
+
+const { stat } = Astro.props;
+---
+
+<article class="arcade-panel flex min-h-32 flex-col justify-between p-4">
+  <span class="arcade-kicker">{stat.label}</span>
+  <strong
+    class="mt-4 break-words font-['Press_Start_2P'] text-lg leading-tight text-[#eaffff] sm:text-xl"
+  >
+    {stat.value}
+  </strong>
+</article>

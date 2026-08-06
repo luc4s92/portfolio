@@ -1,0 +1,26 @@
+---
+import { arcadeFocusAreas } from "@/data/arcade";
+import ArcadeInfoCard from "./ArcadeInfoCard.astro";
+import ArcadeSectionTitle from "./ArcadeSectionTitle.astro";
+---
+
+<section class="arcade-section" aria-labelledby="arcade-focus-heading">
+  <ArcadeSectionTitle
+    id="arcade-focus"
+    eyebrow="Stage Select"
+    title="What I Do"
+    subtitle="Core areas I am developing across gameplay, game design and game UI."
+  />
+
+  <div class="grid w-full gap-4 lg:grid-cols-3">
+    {
+      arcadeFocusAreas.map((area) => (
+        <ArcadeInfoCard
+          kicker={area.subtitle}
+          title={area.title}
+          items={area.items}
+        />
+      ))
+    }
+  </div>
+</section>

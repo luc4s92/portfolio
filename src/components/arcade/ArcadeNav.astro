@@ -1,0 +1,106 @@
+---
+const navLinks = [
+  { label: "About", href: "#arcade-profile" },
+  { label: "Education", href: "#arcade-training" },
+  { label: "Areas", href: "#arcade-focus" },
+  { label: "Skills", href: "#arcade-skills" },
+  { label: "Games", href: "#arcade-games" },
+];
+---
+
+<header class="arcade-nav" aria-label="Arcade navigation" data-arcade-nav>
+  <a class="arcade-nav__brand" href="#arcade-top" aria-label="Arcade top">
+    <span>P1</span>
+    Lucas Arcade
+  </a>
+
+  <button
+    class="arcade-nav__toggle"
+    type="button"
+    aria-label="Open arcade menu"
+    aria-controls="arcade-nav-menu"
+    aria-expanded="false"
+    data-arcade-nav-toggle
+  >
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+
+  <nav
+    id="arcade-nav-menu"
+    class="arcade-nav__links"
+    aria-label="Arcade sections"
+    data-arcade-nav-menu
+  >
+    {
+      navLinks.map((link) => (
+        <a class="arcade-nav__link" href={link.href}>
+          {link.label}
+        </a>
+      ))
+    }
+
+    <a
+      class="arcade-nav__exit arcade-nav__exit--mobile"
+      href="/"
+      data-mode-transition="main"
+    >
+      Main Mode
+    </a>
+  </nav>
+
+  <a
+    class="arcade-nav__exit arcade-nav__exit--desktop"
+    href="/"
+    data-mode-transition="main"
+  >
+    Main Mode
+  </a>
+</header>
+
+<script>
+  const arcadeNavs = document.querySelectorAll<HTMLElement>("[data-arcade-nav]");
+
+  arcadeNavs.forEach((nav) => {
+    const toggle = nav.querySelector<HTMLButtonElement>(
+      "[data-arcade-nav-toggle]"
+    );
+    const menu = nav.querySelector<HTMLElement>("[data-arcade-nav-menu]");
+
+    if (!toggle || !menu) return;
+
+    const closeMenu = () => {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open arcade menu");
+    };
+
+    const openMenu = () => {
+      nav.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close arcade menu");
+    };
+
+    toggle.addEventListener("click", () => {
+      if (nav.classList.contains("is-open")) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Node) || nav.contains(event.target)) return;
+      closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+  });
+</script>

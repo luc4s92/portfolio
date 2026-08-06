@@ -1,0 +1,80 @@
+---
+import ArcadeHero from "@/components/arcade/ArcadeHero.astro";
+import ArcadeNav from "@/components/arcade/ArcadeNav.astro";
+import ArcadeProfile from "@/components/arcade/ArcadeProfile.astro";
+import ArcadeFocusAreas from "@/components/arcade/ArcadeFocusAreas.astro";
+import ArcadeFooter from "@/components/arcade/ArcadeFooter.astro";
+import ArcadeGameShelf from "@/components/arcade/ArcadeGameShelf.astro";
+import ArcadeQuestLog from "@/components/arcade/ArcadeQuestLog.astro";
+import ArcadeSkillGrid from "@/components/arcade/ArcadeSkillGrid.astro";
+import ArcadeTraining from "@/components/arcade/ArcadeTraining.astro";
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/arcade.css";
+
+const pageTitle = "Lucas Gonzalez | Game Development & Game Design";
+const pageDescription =
+  "Game development and game design portfolio by Lucas Gonzalez, focused on Unity, Unreal Engine, Godot, gameplay prototypes, game UI, level design and interactive storytelling.";
+const pageKeywords =
+  "Lucas Gonzalez, game developer, game development portfolio, game design, Unity, Unreal Engine, Godot, game UI, gameplay prototyping, level design, interactive storytelling";
+const pageUrl = Astro.site
+  ? new URL("/arcade", Astro.site).toString()
+  : undefined;
+const arcadeProfileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: "Lucas Gonzalez - Game Development Portfolio",
+  description: pageDescription,
+  ...(pageUrl ? { url: pageUrl } : {}),
+  mainEntity: {
+    "@type": "Person",
+    name: "Lucas Gonzalez",
+    jobTitle: "Frontend Developer and Game Development Student",
+    knowsAbout: [
+      "Unity",
+      "Unreal Engine",
+      "Godot",
+      "Game UI",
+      "Gameplay Prototyping",
+      "Game Design",
+      "Level Design",
+      "Interactive Storytelling",
+    ],
+    sameAs: [
+      "https://github.com/luc4s92",
+      "https://www.linkedin.com/in/lucas-gonzalez-678631124/",
+    ],
+  },
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  image="/pixel/space-blue/blue-with-stars.png"
+  canonicalPath="/arcade"
+  jsonLd={arcadeProfileJsonLd}
+>
+  <main
+    id="arcade-top"
+    class="arcade-page"
+    data-arcade-page
+    aria-label="Game development portfolio"
+  >
+    <ArcadeNav />
+
+    <div class="arcade-hero-scroll" data-arcade-hero-scroll>
+      <ArcadeHero />
+    </div>
+
+    <div class="arcade-content">
+      <ArcadeProfile />
+      <ArcadeTraining />
+      <ArcadeFocusAreas />
+      <ArcadeQuestLog />
+      <ArcadeSkillGrid />
+      <ArcadeGameShelf />
+      <ArcadeFooter />
+    </div>
+  </main>
+</Layout>

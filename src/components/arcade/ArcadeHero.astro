@@ -1,0 +1,108 @@
+---
+const assetBase = "/pixel/space-blue";
+---
+
+<section class="pixel-space-hero" data-arcade-hero>
+  <div class="space-layer space-back" aria-hidden="true">
+    <img src={`${assetBase}/blue-back.png`} alt="" />
+  </div>
+
+  <div class="space-layer space-stars stars-back" aria-hidden="true">
+    <img src={`${assetBase}/blue-stars.png`} alt="" />
+  </div>
+
+  <img
+    class="space-prop planet-big"
+    src={`${assetBase}/prop-planet-big.png`}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="space-prop planet-small"
+    src={`${assetBase}/prop-planet-small.png`}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <img
+    class="space-prop asteroid asteroid-one"
+    src={`${assetBase}/asteroid-1.png`}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="space-prop asteroid asteroid-two"
+    src={`${assetBase}/asteroid-2.png`}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="space-prop asteroid asteroid-three"
+    src={`${assetBase}/asteroid-1.png`}
+    alt=""
+    aria-hidden="true"
+  />
+  <img
+    class="space-prop asteroid asteroid-four"
+    src={`${assetBase}/asteroid-2.png`}
+    alt=""
+    aria-hidden="true"
+  />
+
+  <div class="space-layer space-stars stars-front" aria-hidden="true">
+    <img src={`${assetBase}/blue-stars.png`} alt="" />
+  </div>
+
+  <div class="arcade-hero-content" aria-label="Arcade mode intro">
+    <p>Stage 01</p>
+    <h1>Lucas Gonzalez</h1>
+    <span>Game Developer / Game Designer</span>
+  </div>
+
+  <div class="space-shadow" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+</section>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const heroes = document.querySelectorAll<HTMLElement>("[data-arcade-hero]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!reduceMotion.matches) {
+    heroes.forEach((hero) => {
+      const root = hero.closest<HTMLElement>("[data-arcade-hero-scroll]") ?? hero;
+      const setMouseX = gsap.quickTo(hero, "--mx", {
+        duration: 0.7,
+        ease: "power3.out",
+      });
+      const setMouseY = gsap.quickTo(hero, "--my", {
+        duration: 0.7,
+        ease: "power3.out",
+      });
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          setMouseX((event.clientX / window.innerWidth - 0.5) * 2);
+          setMouseY((event.clientY / window.innerHeight - 0.5) * 2);
+        },
+        { passive: true }
+      );
+
+      gsap.to(hero, {
+        "--scroll": 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.6,
+        },
+      });
+    });
+  }
+</script>

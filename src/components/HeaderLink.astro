@@ -3,6 +3,7 @@ interface Props {
   checkActive?: boolean;
   href: string;
   class?: string;
+  [key: string]: unknown;
 }
 
 const { currentLocale = "es" } = Astro;

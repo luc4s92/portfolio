@@ -1,6 +1,5 @@
 ---
 import Github from "@/components/icons/Github.astro";
-import Heart from "@/components/icons/Heart.astro";
 import Linkedin from "@/components/icons/Linkedin.astro";
 import Mail from "@/components/icons/Mail.astro";
 ---
@@ -12,36 +11,37 @@ import Mail from "@/components/icons/Mail.astro";
     class="w-full h-full bg-gradient-to-b from-purple-primary/10 to-purple-secundary/40 border-2 border-purple-primary rounded-3xl flex items-center justify-between px-10"
   >
     <div class="flex flex-col items-start opacity-50 max-w-[50%] lg:max-w-fit">
-      <p>© {new Date().getFullYear()} Lucas González. All rights reserved.</p><p
-        class="items-center gap-2 hidden lg:flex"
-      >
-        Built with Astro · Optimized for performance and accessibility
+      <p>&copy; {new Date().getFullYear()} Lucas Gonzalez. All rights reserved.</p>
+      <p class="items-center gap-2 hidden lg:flex">
+        Built with Astro - Optimized for performance and accessibility
       </p>
-    </div><div class="flex flex-col-reverse gap-3 items-end">
+    </div>
+    <div class="flex flex-col-reverse gap-3 items-end">
       <div class="flex items-center gap-2 text-xl">
         <a
           class="flex items-center font-medium"
           href="mailto:luc4s92.g@gmail.com"
-          title="Email me"
+          aria-label="Email Lucas Gonzalez"
         >
-          <Mail />
-        </a><a
+          <span aria-hidden="true"><Mail /></span>
+        </a>
+        <a
           class="flex items-center font-medium"
           href="https://www.linkedin.com/in/lucas-gonzalez-678631124/"
           target="_blank"
           rel="noreferrer"
-          title="LinkedIn"
+          aria-label="Lucas Gonzalez on LinkedIn, opens in a new tab"
         >
-          <Linkedin />
+          <span aria-hidden="true"><Linkedin /></span>
         </a>
         <a
           class="flex items-center font-medium"
           href="https://github.com/luc4s92"
           target="_blank"
           rel="noreferrer"
-          title="GitHub"
+          aria-label="luc4s92 on GitHub, opens in a new tab"
         >
-          <Github />
+          <span aria-hidden="true"><Github /></span>
         </a>
       </div>
     </div>

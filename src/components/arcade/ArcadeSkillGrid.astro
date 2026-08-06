@@ -1,0 +1,24 @@
+---
+import { arcadeSkills } from "@/data/arcade";
+import ArcadeSectionTitle from "./ArcadeSectionTitle.astro";
+import ArcadeSkillCard from "./ArcadeSkillCard.astro";
+
+const maxLevel = 5;
+---
+
+<section class="arcade-section" aria-labelledby="arcade-skills-heading">
+  <ArcadeSectionTitle
+    id="arcade-skills"
+    eyebrow="Skill Tree"
+    title="Game Dev Skills"
+    subtitle="Game UI, prototyping, engine workflow and design fundamentals I am building up."
+  />
+
+  <div class="grid w-full gap-4 md:grid-cols-2">
+    {
+      arcadeSkills.map((skill) => (
+        <ArcadeSkillCard skill={skill} maxLevel={maxLevel} />
+      ))
+    }
+  </div>
+</section>

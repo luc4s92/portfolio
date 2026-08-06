@@ -1,0 +1,167 @@
+<div
+  class="mode-transition"
+  data-mode-transition-overlay
+  data-state="idle"
+  aria-hidden="true"
+>
+  <div class="mode-transition__screen"></div>
+  <span class="mode-transition__label" data-mode-transition-label>
+    Loading
+  </span>
+</div>
+
+<script>
+  const overlay = document.querySelector<HTMLElement>(
+    "[data-mode-transition-overlay]"
+  );
+  const label = document.querySelector<HTMLElement>(
+    "[data-mode-transition-label]"
+  );
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const transitionDuration = 460;
+
+  const labels: Record<string, string> = {
+    arcade: "Arcade Mode",
+    main: "Main Mode",
+  };
+
+  const setTransitionLabel = (mode: string | null) => {
+    if (!label) return;
+    label.textContent = labels[mode ?? ""] ?? "Loading";
+  };
+
+  const bindModeLinks = () => {
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      "a[data-mode-transition]"
+    );
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          link.target === "_blank" ||
+          reduceMotion.matches
+        ) {
+          return;
+        }
+
+        const nextUrl = new URL(link.href, window.location.href);
+        if (nextUrl.origin !== window.location.origin || !overlay) return;
+
+        event.preventDefault();
+
+        const mode = link.dataset.modeTransition ?? "main";
+        setTransitionLabel(mode);
+        overlay.dataset.state = "outro";
+
+        window.setTimeout(() => {
+          window.location.assign(nextUrl.href);
+        }, transitionDuration);
+      });
+    });
+  };
+
+  bindModeLinks();
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: "Press Start 2P";
+    src: url("/fonts/press-start-2p-400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Silkscreen";
+    src: url("/fonts/silkscreen-700.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  .mode-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+    pointer-events: none;
+    background: #030613;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .mode-transition__screen {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(57, 217, 255, 0.16) 0 1px,
+        transparent 1px 32px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.12) 0 1px,
+        transparent 1px 32px
+      ),
+      linear-gradient(135deg, rgba(57, 217, 255, 0.18), transparent 46%),
+      linear-gradient(315deg, rgba(255, 64, 201, 0.22), transparent 42%),
+      #030613;
+    image-rendering: pixelated;
+  }
+
+  .mode-transition__screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.08) 0 2px,
+        transparent 2px 8px
+      ),
+      radial-gradient(circle at center, transparent 28%, rgba(0, 0, 0, 0.68));
+    mix-blend-mode: soft-light;
+  }
+
+  .mode-transition__label {
+    position: relative;
+    color: #eaffff;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: clamp(1rem, 3.5vw, 2.5rem);
+    line-height: 1.2;
+    padding: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow:
+      0 4px 0 #050718,
+      0 0 20px rgba(57, 217, 255, 0.75);
+  }
+
+  .mode-transition[data-state="outro"] {
+    visibility: visible;
+    animation: mode-wipe-in 460ms steps(8, end) forwards;
+  }
+
+  @keyframes mode-wipe-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mode-transition {
+      display: none;
+    }
+  }
+</style>

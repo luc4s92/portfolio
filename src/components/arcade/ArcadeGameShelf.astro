@@ -1,0 +1,60 @@
+---
+import { arcadeGames } from "@/data/arcade";
+import ArcadeGameCard from "./ArcadeGameCard.astro";
+import ArcadeSectionTitle from "./ArcadeSectionTitle.astro";
+---
+
+<section class="arcade-section pb-24" aria-labelledby="arcade-games-heading">
+  <ArcadeSectionTitle
+    id="arcade-games"
+    eyebrow="Library"
+    title="Games & Prototypes"
+    subtitle="Playable builds, Unreal clips and design case studies are being forged."
+  />
+
+  <article class="arcade-panel arcade-construction">
+    <div class="arcade-construction__stage" aria-hidden="true">
+      <img
+        class="arcade-construction__sprite arcade-construction__sprite--animated"
+        src="/pixel/sprites/blacksmith.gif"
+        alt=""
+        width="90"
+        height="90"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="arcade-construction__sprite arcade-construction__sprite--static"
+        src="/pixel/sprites/blacksmith-static.png"
+        alt=""
+        width="90"
+        height="90"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="arcade-construction__copy">
+      <span class="arcade-kicker">Build Queue</span>
+      <h3>Under Construction</h3>
+      <p>
+        The game library is not ready to ship yet. This section will hold
+        playable prototypes, Unreal footage and design notes once each project
+        has a cleaner build.
+      </p>
+      <div class="arcade-construction__chips">
+        <span class="arcade-chip">Hammering sprites</span>
+        <span class="arcade-chip">Polishing builds</span>
+        <span class="arcade-chip">Next playable soon</span>
+      </div>
+    </div>
+  </article>
+
+  <div class="hidden w-full gap-4 lg:grid-cols-3" aria-hidden="true">
+    {
+      arcadeGames.map((game, index) => (
+        <ArcadeGameCard game={game} index={index} />
+      ))
+    }
+  </div>
+</section>

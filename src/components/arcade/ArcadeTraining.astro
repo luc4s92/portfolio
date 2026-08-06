@@ -1,0 +1,29 @@
+---
+import { arcadeTraining } from "@/data/arcade";
+import ArcadeInfoCard from "./ArcadeInfoCard.astro";
+import ArcadeSectionTitle from "./ArcadeSectionTitle.astro";
+---
+
+<section class="arcade-section" aria-labelledby="arcade-training-heading">
+  <ArcadeSectionTitle
+    id="arcade-training"
+    eyebrow="Training Log"
+    title="Game Dev Education"
+    subtitle="Formal training, certificates and engine practice behind my game development path."
+  />
+
+  <div class="grid w-full gap-4 lg:grid-cols-3">
+    {
+      arcadeTraining.map((entry) => (
+        <ArcadeInfoCard
+          kicker={entry.subtitle}
+          title={entry.title}
+          description={entry.description}
+          items={entry.items}
+          tags={entry.tags}
+          links={entry.links}
+        />
+      ))
+    }
+  </div>
+</section>

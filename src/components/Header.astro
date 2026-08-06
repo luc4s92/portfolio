@@ -15,16 +15,28 @@ import CloseIcon from "@/components/icons/Close.astro";
 
 <header id="header-nav" class="fixed top-0 w-full px-6 py-4 z-50">
   <div class="max-w-7xl mx-auto flex items-center justify-between gap-16 px-5">
-    <HeaderLink checkActive={false} href="/" class="relative z-10">
+    <HeaderLink
+      checkActive={false}
+      href="/"
+      class="relative z-10"
+      aria-label="Lucas Gonzalez home"
+    >
       <Logo class="imagen-logo" />
     </HeaderLink>
     <nav
       id="header-menu"
       class="fixed text-gray-100 w-full h-dvh inset-0 bg-primary-black/90 text-2xl flex flex-col items-center justify-center gap-8 -translate-y-full transition-transform duration-300 target:translate-y-0 md:static md:h-[initial] md:bg-[initial] md:text-xl md:flex-row md:translate-y-[initial]"
     >
-      <HeaderLink class="text__glowing" href="#work">Work</HeaderLink>
-      <HeaderLink class="text__glowing" href="#services">Services</HeaderLink>
-      <HeaderLink class="text__glowing" href="#skills">Skills</HeaderLink>
+      <HeaderLink class="text__glowing" href="/#work">Work</HeaderLink>
+      <HeaderLink class="text__glowing" href="/#services">Services</HeaderLink>
+      <HeaderLink class="text__glowing" href="/#skills">Skills</HeaderLink>
+      <HeaderLink
+        class="text__glowing"
+        href="/arcade"
+        data-mode-transition="arcade"
+      >
+        Arcade
+      </HeaderLink>
 
       <Button
         class="md:py-2 md:ml-auto md:text-base lg:text-base"
@@ -32,11 +44,18 @@ import CloseIcon from "@/components/icons/Close.astro";
       >
         Download CV
       </Button>
-      <a href="#header-nav" class="md:hidden absolute top-6 right-6">
+      <a
+        href="#header-nav"
+        class="md:hidden absolute top-6 right-6"
+        aria-label="Close navigation menu"
+      >
         <CloseIcon />
       </a>
     </nav>
-    <a href="#header-menu" class="md:hidden text-white" title="Menu"
+    <a
+      href="#header-menu"
+      class="md:hidden text-white"
+      aria-label="Open navigation menu"
       ><MenuIcon /></a
     >
   </div>
