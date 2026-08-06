@@ -1,54 +1,97 @@
-# Astro Starter Kit: Basics
+# Lucas Gonzalez Portfolio
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio for Lucas Gonzalez, focused on frontend engineering, accessible UI, performance-minded interfaces and a growing game development branch.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+Live site: [lucasg-dev.vercel.app](https://lucasg-dev.vercel.app/)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Overview
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+This project contains two connected portfolio experiences:
 
-## 🚀 Project Structure
+- Main Portfolio: frontend engineering profile, experience, services and skills.
+- Arcade Mode: a 16/32-bit inspired game development space for game UI, gameplay prototypes, training, game design notes and future playable projects.
 
-Inside of your Astro project, you'll see the following folders and files:
+The goal is to keep the main portfolio clean and professional while giving game development its own visual identity and content structure.
+
+## Tech Stack
+
+- [Astro](https://astro.build/) for static pages and component structure.
+- [Tailwind CSS](https://tailwindcss.com/) for utility-first layout and styling.
+- TypeScript for typed project data.
+- GSAP for the Arcade Mode parallax and motion layer.
+- Vercel for production hosting.
+
+## Project Structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  components/
+    arcade/             Arcade Mode components and reusable card shells
+  data/
+    arcade.ts           Arcade Mode content, stats, skills, training and games
+    services.ts         Main portfolio services data
+    skills.ts           Main portfolio skills data
+  layouts/
+    Layout.astro        Shared metadata, SEO and page shell
+  pages/
+    index.astro         Main portfolio route
+    arcade.astro        Game development route
+  styles/
+    arcade.css          Global Arcade Mode styling
+
+public/
+  fonts/                Local pixel fonts used by Arcade Mode
+  pixel/                Arcade backgrounds, cursors and sprites
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Local Development
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Install dependencies:
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm install
+```
 
-## 🧞 Commands
+Run the development server:
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npm run dev
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Build for production:
 
-## 👀 Want to learn more?
+```sh
+npm run build
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Preview the production build:
+
+```sh
+npm run preview
+```
+
+## Content Updates
+
+Most Arcade Mode content is data-driven. To add or edit game development content, start with:
+
+```text
+src/data/arcade.ts
+```
+
+Reusable Arcade Mode card structure lives in:
+
+```text
+src/components/arcade/
+```
+
+This keeps future certificates, skills, focus areas and project cards easy to update without repeating markup.
+
+## Deployment
+
+Production is configured with:
+
+```js
+site: "https://lucasg-dev.vercel.app"
+```
+
+The site is deployed through Vercel from the `main` branch.
