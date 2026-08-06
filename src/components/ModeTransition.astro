@@ -19,6 +19,7 @@
   );
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const transitionDuration = 460;
+  let navigationTimer: number | undefined;
 
   const labels: Record<string, string> = {
     arcade: "Arcade Mode",
@@ -28,6 +29,18 @@
   const setTransitionLabel = (mode: string | null) => {
     if (!label) return;
     label.textContent = labels[mode ?? ""] ?? "Loading";
+  };
+
+  const resetTransition = () => {
+    if (navigationTimer) {
+      window.clearTimeout(navigationTimer);
+      navigationTimer = undefined;
+    }
+
+    if (!overlay) return;
+
+    overlay.dataset.state = "idle";
+    setTransitionLabel(null);
   };
 
   const bindModeLinks = () => {
@@ -58,7 +71,8 @@
         setTransitionLabel(mode);
         overlay.dataset.state = "outro";
 
-        window.setTimeout(() => {
+        navigationTimer = window.setTimeout(() => {
+          navigationTimer = undefined;
           window.location.assign(nextUrl.href);
         }, transitionDuration);
       });
@@ -66,6 +80,8 @@
   };
 
   bindModeLinks();
+  window.addEventListener("pageshow", resetTransition);
+  window.addEventListener("pagehide", resetTransition);
 </script>
 
 <style is:global>
