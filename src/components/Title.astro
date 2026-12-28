@@ -23,8 +23,9 @@ const { title, subtitle, id } = Astro.props;
   .gradient-blob-1 {
     position: absolute;
     bottom: -200px;
-    left: -100px;
-    width: 700px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(700px, calc(100vw - 3rem));
     height: 700px;
     background: radial-gradient(
       circle at center,
